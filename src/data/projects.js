@@ -1,0 +1,47 @@
+export const projects = [
+  {
+    id: 'aegisflow',
+    number: '01',
+    title: 'AEGISFLOW',
+    category: 'AI / DEVOPS / FASTAPI',
+    description:
+      'An AI-powered CI/CD failure analysis and repair assistant designed to monitor pipeline failures, analyse errors, suggest solutions and assist with fixing issues.',
+    technologies: ['Python', 'FastAPI', 'JavaScript', 'Gemini API'],
+    contribution: '',
+    screenshot: '/assets/projects/AegisFlow.png',
+    screenshotAlt: 'AegisFlow project screenshot',
+    githubUrl: '',
+    liveUrl: '',
+    aspect: '16 / 10',
+  },
+  {
+    id: 'pic16f72-simulator',
+    number: '02',
+    title: 'PIC16F72 VIRTUAL SIMULATOR',
+    category: 'JAVA / SYSTEM DESIGN',
+    description:
+      'A virtual microcontroller simulator that supports assembly execution, register monitoring and communication between independent processes.',
+    technologies: ['Java', 'Assembly', 'IPC', 'Named Pipes', 'FIFO'],
+    contribution: '',
+    screenshot: '/assets/projects/PIC16F72_Simulator.png',
+    screenshotAlt: 'PIC16F72 Virtual Simulator project screenshot',
+    githubUrl: '',
+    liveUrl: '',
+    aspect: '4 / 3',
+  },
+  {
+    id: 'mining-safety-system',
+    number: '03',
+    title: 'MINING SAFETY SYSTEM',
+    category: 'COMPUTER VISION / PYTHON',
+    description:
+      'A prototype exploring computer-vision-based monitoring for mining haul-truck safety.',
+    technologies: ['Python', 'Computer Vision', 'OpenCV'],
+    contribution: '',
+    screenshot: '/assets/projects/mininghaul.png',
+    screenshotAlt: 'Mining Safety System project screenshot',
+    githubUrl: '',
+    liveUrl: '',
+    aspect: '16 / 9',
+  },
+];

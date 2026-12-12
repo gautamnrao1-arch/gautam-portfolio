@@ -1,0 +1,173 @@
+/* ==========================================================================
+   SECTION 04 — WHAT I BRING TO THE TABLE (SERVICES)
+   Structured editorial 2x2 grid with large numbered labels and thin dividers.
+   Palette: #171717, #F5F3EE, #F28C28 only.
+   ========================================================================== */
+
+.services-section {
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION HEADER
+   -------------------------------------------------------------------------- */
+
+.services-header {
+  max-width: 780px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.services-heading {
+  margin-top: var(--space-3);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.services-subtitle {
+  margin-top: var(--space-3);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   EDITORIAL 2x2 GRID
+   -------------------------------------------------------------------------- */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.service-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-base);
+}
+
+.service-item:nth-child(odd) {
+  border-right: 1px solid var(--border-subtle);
+}
+
+.service-item:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.service-item:hover {
+  background-color: var(--color-black-08);
+}
+
+.service-item__number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-black-15);
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.service-item:hover .service-item__number {
+  color: var(--color-orange);
+  transform: translateX(4px);
+}
+
+.service-item__title {
+  margin-top: var(--space-6);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  transition: transform var(--transition-base);
+}
+
+.service-item:hover .service-item__title {
+  transform: translateX(4px);
+}
+
+.service-item__description {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-black-80);
+  max-width: 46ch;
+}
+
+/* --------------------------------------------------------------------------
+   EDITORIAL CALL TO ACTION
+   -------------------------------------------------------------------------- */
+
+.services-cta {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.services-cta__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.services-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--color-black);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    gap var(--transition-base);
+}
+
+.services-cta__link:hover {
+  color: var(--color-orange);
+  border-color: var(--color-orange);
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-item {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .service-item:nth-child(odd) {
+    border-right: none;
+  }
+
+  .service-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .service-item:last-child {
+    border-bottom: none;
+  }
+}

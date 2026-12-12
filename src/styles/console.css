@@ -1,0 +1,346 @@
+/* ==========================================================================
+   SECTION 05 — LET'S CONNECT (FUNCTIONAL 2D GAMING CONSOLE)
+   Prominent 2D console preserving /assets/contact-console.png proportions,
+   with integrated green monochrome pixel LCD and transparent hit areas
+   over the illustrated D-pad (Up/Down/Left/Right) and A/B buttons.
+   ========================================================================== */
+
+.console-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.console-header {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.console-heading {
+  margin-top: var(--space-3);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.console-subtitle {
+  margin-top: var(--space-3);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   CENTERED PROMINENT CONSOLE STAGE
+   -------------------------------------------------------------------------- */
+
+.console-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.console-device {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  outline: none;
+}
+
+.console-device:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 6px;
+}
+
+.console-device__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   INTEGRATED RETRO GREEN MONOCHROME LCD SCREEN
+   -------------------------------------------------------------------------- */
+
+.console-lcd {
+  position: absolute;
+  top: 18.8%;
+  left: 21.9%;
+  width: 44.8%;
+  height: 33.22%;
+  transform: rotate(1.7deg);
+  background-color: #b7c96d;
+  color: var(--color-black);
+  border-radius: 5px;
+  padding: 2.8% 3.6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  font-family: 'Silkscreen', var(--font-mono);
+  box-shadow:
+    inset 0 0 14px rgba(23, 23, 23, 0.2),
+    0 0 18px rgba(183, 201, 109, 0.22);
+}
+
+.console-lcd__scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(23, 23, 23, 0.06) 2px,
+    rgba(23, 23, 23, 0.06) 4px
+  );
+  animation: lcd-flicker 5.5s infinite;
+}
+
+@keyframes lcd-flicker {
+  0%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.91;
+  }
+  98% {
+    opacity: 0.97;
+  }
+}
+
+.console-lcd__topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.55rem, 1.1vw, 0.8125rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding-bottom: 3.5%;
+  border-bottom: 1.5px solid rgba(23, 23, 23, 0.55);
+}
+
+.console-lcd__battery {
+  font-size: clamp(0.48rem, 0.9vw, 0.7rem);
+}
+
+.console-lcd__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 3.5%;
+  animation: lcd-screen-enter 160ms steps(4, end);
+}
+
+@keyframes lcd-screen-enter {
+  from {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.console-lcd__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.console-lcd__option-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 5px;
+  text-align: left;
+  font-size: clamp(0.55rem, 1.15vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-black);
+  transition: background-color 100ms steps(2, end);
+}
+
+.console-lcd__option.is-selected .console-lcd__option-btn {
+  background-color: var(--color-black);
+  color: #b7c96d;
+}
+
+.console-lcd__cursor {
+  width: 1ch;
+  display: inline-block;
+  font-size: 0.85em;
+}
+
+/* Detail Screen View */
+.console-lcd__detail-header {
+  font-size: clamp(0.5rem, 0.95vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.console-lcd__handle {
+  font-size: clamp(0.58rem, 1.18vw, 0.88rem);
+  font-weight: 700;
+  word-break: break-word;
+  margin-top: 2px;
+}
+
+.console-lcd__desc {
+  font-family: var(--font-mono);
+  font-size: clamp(0.46rem, 0.85vw, 0.66rem);
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+.console-lcd__actions {
+  margin-top: 4px;
+}
+
+.console-lcd__action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background-color: var(--color-black);
+  color: #b7c96d;
+  font-size: clamp(0.5rem, 0.92vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.console-lcd__action-btn:hover {
+  background-color: var(--color-orange);
+  color: var(--color-black);
+}
+
+.console-lcd__footer-hint {
+  font-size: clamp(0.42rem, 0.78vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding-top: 3%;
+  border-top: 1.5px solid rgba(23, 23, 23, 0.45);
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   TRANSPARENT HARDWARE BUTTON HOTSPOTS
+   -------------------------------------------------------------------------- */
+
+.console-hotspot {
+  position: absolute;
+  z-index: 4;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 100ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.console-hotspot:hover {
+  background-color: rgba(242, 140, 40, 0.14);
+}
+
+.console-hotspot.is-pressed,
+.console-hotspot:active {
+  transform: scale(0.91);
+  background-color: rgba(242, 140, 40, 0.28);
+  box-shadow: inset 0 2px 6px rgba(23, 23, 23, 0.35);
+}
+
+.console-hotspot:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+/* D-Pad 4-way Hit Areas */
+.console-hotspot--up {
+  top: 53.5%;
+  left: 24.4%;
+  width: 8%;
+  height: 7.5%;
+}
+
+.console-hotspot--down {
+  top: 66.8%;
+  left: 25.5%;
+  width: 8%;
+  height: 7.5%;
+}
+
+.console-hotspot--left {
+  top: 60.2%;
+  left: 17.8%;
+  width: 7.8%;
+  height: 7.8%;
+}
+
+.console-hotspot--right {
+  top: 59.5%;
+  left: 31.8%;
+  width: 7.8%;
+  height: 7.8%;
+}
+
+/* Orange A & B Buttons */
+.console-hotspot--b {
+  top: 61%;
+  left: 45.8%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+}
+
+.console-hotspot--a {
+  top: 57%;
+  left: 57.4%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+}
+
+/* Minimal Editorial Caption */
+.console-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .console-device {
+    max-width: 100%;
+  }
+
+  .console-caption {
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+}

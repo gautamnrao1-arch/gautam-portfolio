@@ -1,0 +1,404 @@
+/* ==========================================================================
+   SECTION 01 — HERO / INTERACTIVE CHARACTER EXPERIENCE
+   Single prominent character with layered background typography,
+   3D CSS flip transition on click, and dynamic right-hand info panel.
+   Palette: #171717, #F5F3EE, #F28C28 only.
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 94vh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: clip;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+.hero-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   CHARACTER STAGE (LEFT / CENTRE)
+   -------------------------------------------------------------------------- */
+
+.hero-stage-col {
+  width: 100%;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(460px, 68vh, 640px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem) 0;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--transition-base);
+}
+
+.hero-stage:hover {
+  border-color: var(--color-black-40);
+}
+
+.hero-stage:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+/* Layered Architectural Backdrop */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hero-backdrop__shape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(260px, 56%, 420px);
+  height: 76%;
+  background-color: var(--color-black-08);
+  border-top: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-base);
+}
+
+.hero-stage--gautam .hero-backdrop__shape {
+  background-color: var(--color-orange-10);
+  border-color: var(--color-orange-20);
+}
+
+.hero-backdrop__ring {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(220px, 46%, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed var(--color-black-15);
+}
+
+.hero-stage--gautam .hero-backdrop__ring {
+  border-color: var(--color-orange-20);
+}
+
+.hero-backdrop__type {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-inline: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: hero-type-in 320ms var(--ease-out);
+}
+
+@keyframes hero-type-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-backdrop__prefix {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+  margin-bottom: var(--space-1);
+}
+
+.hero-backdrop__word {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(3.25rem, 8.2vw, 7.25rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--color-black-15);
+  user-select: none;
+  transition: color var(--transition-base);
+}
+
+.hero-stage--gautam .hero-backdrop__word {
+  color: var(--color-orange-20);
+}
+
+.hero-stage:hover .hero-backdrop__word {
+  color: var(--color-black-40);
+}
+
+.hero-stage--gautam:hover .hero-backdrop__word {
+  color: var(--color-orange);
+}
+
+/* 3D Flip Mascot Container */
+.hero-mascot-perspective {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 1200px;
+}
+
+.hero-mascot-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition:
+    transform 220ms cubic-bezier(0.45, 0, 0.55, 1),
+    opacity 200ms ease;
+}
+
+.hero-mascot-wrap--out {
+  transform: rotateY(88deg) scale(0.95);
+  opacity: 0;
+}
+
+.hero-mascot-wrap--in {
+  animation: hero-flip-in 260ms var(--ease-out) forwards;
+}
+
+@keyframes hero-flip-in {
+  from {
+    transform: rotateY(-88deg) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.hero-mascot {
+  width: auto;
+  max-width: 100%;
+  height: clamp(290px, 48vh, 470px);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 12px 18px rgba(23, 23, 23, 0.12));
+  transition: transform 320ms var(--ease-out);
+}
+
+.hero-stage:hover .hero-mascot {
+  transform: translateY(-4px) scale(1.015);
+}
+
+/* Stage Footer & Click Indication */
+.hero-stage__footer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+}
+
+.hero-stage__cue {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.hero-stage:hover .hero-stage__cue {
+  color: var(--color-orange);
+}
+
+.hero-stage__pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-stage__pip {
+  width: 16px;
+  height: 3px;
+  background-color: var(--color-black-15);
+  transition:
+    background-color var(--transition-fast),
+    width var(--transition-fast);
+}
+
+.hero-stage__pip.is-active {
+  width: 28px;
+  background-color: var(--color-orange);
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT EDITORIAL INFO PANEL
+   -------------------------------------------------------------------------- */
+
+.hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-info__content {
+  padding-left: clamp(0rem, 2vw, 1.5rem);
+  border-left: 2px solid var(--color-orange);
+  animation: hero-info-in 320ms var(--ease-out);
+}
+
+@keyframes hero-info-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-info__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.hero-info__index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-orange);
+}
+
+.hero-info__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hero-info__heading {
+  margin-top: var(--space-4);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-info__prefix {
+  font-weight: 500;
+  color: var(--color-black-60);
+}
+
+.hero-info__name {
+  color: var(--text-primary);
+}
+
+.hero-info__copy {
+  margin-top: var(--space-6);
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--color-black-80);
+  max-width: 44ch;
+}
+
+.hero-info__hint {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.hero-info__sequence {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .hero-section {
+    min-height: auto;
+  }
+
+  .hero-composition {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .hero-stage {
+    min-height: 420px;
+  }
+
+  .hero-backdrop__word {
+    font-size: clamp(3rem, 12vw, 5.25rem);
+  }
+
+  .hero-info__content {
+    padding-left: var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding-block: 1.75rem 2.75rem;
+  }
+
+  .hero-stage {
+    min-height: 360px;
+  }
+
+  .hero-mascot {
+    height: 250px;
+  }
+
+  .hero-stage__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
